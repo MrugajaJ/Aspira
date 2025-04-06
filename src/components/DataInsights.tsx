@@ -6,6 +6,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { type LocationData, type SalaryDistribution } from "@/services/apiService";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTheme } from "@/providers/ThemeProvider";
 
 interface DataInsightsProps {
   locationData: LocationData[];
@@ -14,9 +15,12 @@ interface DataInsightsProps {
 
 export const DataInsights = ({ locationData, salaryDistribution }: DataInsightsProps) => {
   const [showPanel, setShowPanel] = useState(false);
+  const { theme } = useTheme();
 
-  // Colors for the charts
-  const COLORS = ["#33C3F0", "#7E69AB", "#F97316", "#9b87f5", "#00A3C4", "#C2590E"];
+  // Colors for the charts - theme adaptive
+  const COLORS = theme === 'dark' 
+    ? ["#38BDF8", "#818CF8", "#FB7185", "#34D399", "#A78BFA", "#F59E0B"] 
+    : ["#0284C7", "#4F46E5", "#E11D48", "#059669", "#7C3AED", "#D97706"];
 
   return (
     <div className="relative">
@@ -25,15 +29,15 @@ export const DataInsights = ({ locationData, salaryDistribution }: DataInsightsP
         onClick={() => setShowPanel(!showPanel)}
         variant="outline"
         size="sm"
-        className={`fixed top-1/2 transform -translate-y-1/2 z-30 bg-background shadow-md border border-border 
-          ${showPanel ? "right-[320px]" : "right-0"} transition-all duration-300`}
+        className={`fixed top-1/2 transform -translate-y-1/2 z-30 bg-background/80 backdrop-blur-sm shadow-md border border-border 
+          ${showPanel ? "right-[320px]" : "right-0"} transition-all duration-300 hover:bg-accent/20`}
       >
         {showPanel ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
       </Button>
       
       {/* Sliding Panel */}
       <div 
-        className={`fixed top-0 right-0 h-full w-[320px] bg-background border-l border-border shadow-xl 
+        className={`fixed top-0 right-0 h-full w-[320px] bg-background/80 backdrop-blur-md border-l border-border shadow-xl 
           transform transition-transform duration-300 ease-in-out z-20 ${showPanel ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="h-full overflow-y-auto p-4">
@@ -46,7 +50,7 @@ export const DataInsights = ({ locationData, salaryDistribution }: DataInsightsP
             </TabsList>
             
             <TabsContent value="salary" className="mt-4">
-              <Card>
+              <Card className="chart-container">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-medium">Salary Distribution</CardTitle>
                 </CardHeader>
@@ -56,12 +60,21 @@ export const DataInsights = ({ locationData, salaryDistribution }: DataInsightsP
                       <BarChart
                         data={salaryDistribution}
                         margin={{ top: 10, right: 10, left: 0, bottom: 30 }}
+                        className="chart-bar"
                       >
-                        <CartesianGrid strokeDasharray="3 3" />
+                        <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
                         <XAxis dataKey="range" angle={-45} textAnchor="end" height={60} />
                         <YAxis />
-                        <Tooltip />
-                        <Bar dataKey="count" fill="#33C3F0" />
+                        <Tooltip 
+                          contentStyle={{ borderRadius: '8px' }}
+                          formatter={(value) => [`${value} jobs`, 'Count']}
+                        />
+                        <Bar 
+                          dataKey="count" 
+                          fill={COLORS[0]} 
+                          radius={[4, 4, 0, 0]}
+                          className="chart-bar"
+                        />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -70,7 +83,7 @@ export const DataInsights = ({ locationData, salaryDistribution }: DataInsightsP
             </TabsContent>
             
             <TabsContent value="location" className="mt-4">
-              <Card>
+              <Card className="chart-container">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-medium">Top Locations</CardTitle>
                 </CardHeader>
@@ -88,12 +101,20 @@ export const DataInsights = ({ locationData, salaryDistribution }: DataInsightsP
                           fill="#8884d8"
                           dataKey="count"
                           nameKey="location"
+                          animationDuration={1000}
                         >
                           {locationData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                            <Cell 
+                              key={`cell-${index}`} 
+                              fill={COLORS[index % COLORS.length]} 
+                              className="transition-all duration-300 hover:opacity-80"
+                            />
                           ))}
                         </Pie>
-                        <Tooltip />
+                        <Tooltip 
+                          contentStyle={{ borderRadius: '8px' }}
+                          formatter={(value, name) => [`${value} jobs`, name]}
+                        />
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
@@ -102,7 +123,7 @@ export const DataInsights = ({ locationData, salaryDistribution }: DataInsightsP
             </TabsContent>
           </Tabs>
           
-          <Card className="mb-4">
+          <Card className="mb-4 chart-container">
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium">Location Breakdown</CardTitle>
             </CardHeader>
@@ -113,12 +134,21 @@ export const DataInsights = ({ locationData, salaryDistribution }: DataInsightsP
                     data={locationData}
                     layout="vertical"
                     margin={{ top: 10, right: 10, left: 50, bottom: 10 }}
+                    className="chart-bar"
                   >
-                    <CartesianGrid strokeDasharray="3 3" />
+                    <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
                     <XAxis type="number" />
                     <YAxis dataKey="location" type="category" width={100} />
-                    <Tooltip />
-                    <Bar dataKey="count" fill="#7E69AB" />
+                    <Tooltip 
+                      contentStyle={{ borderRadius: '8px' }}
+                      formatter={(value) => [`${value} jobs`, 'Count']}
+                    />
+                    <Bar 
+                      dataKey="count" 
+                      fill={COLORS[1]} 
+                      radius={[0, 4, 4, 0]}
+                      className="chart-bar"
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
