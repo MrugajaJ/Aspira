@@ -1,73 +1,48 @@
-# Welcome to your Lovable project
+# Future Flow Careers
 
-## Project info
+AI-powered career exploration and job search platform with conversation memory and MongoDB integration.
 
-**URL**: https://lovable.dev/projects/cc5c5bfb-7a76-4ec4-bcef-9570e2bfb102
+## Quick summary
+- Backend code has been reorganized under `backend/` (contains the FastAPI app and utilities).
+- Frontend remains in `Frontend/` (unchanged).
+- Docs have a `docs/` folder containing conversation-memory documentation.
 
-## How can I edit this code?
+## How to run
 
-There are several ways of editing your application.
+1. Start MongoDB (or use Atlas). Ensure `.env` has your `MONGODB_URL` and `MONGODB_DB_NAME`.
+2. Start the backend:
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/cc5c5bfb-7a76-4ec4-bcef-9570e2bfb102) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```powershell
+start_backend.bat
 ```
 
-**Edit a file directly in GitHub**
+3. Start the frontend in a separate terminal:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```powershell
+start_frontend.bat
+```
 
-**Use GitHub Codespaces**
+4. Backend API docs: http://127.0.0.1:8000/docs
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## New project structure
 
-## What technologies are used for this project?
+```
+future-flow-careers/
+├── backend/              # FastAPI backend and utilities
+│   ├── api/             # FastAPI application (routes, schemas)
+│   └── utils/           # backend helper modules (db, processing, visualizer)
+├── Frontend/            # React + Vite frontend (unchanged)
+├── docs/                # Project documentation (moved conversation memory docs)
+├── .env                 # Environment variables
+├── start_backend.bat    # Backend startup script (left at repo root)
+└── start_frontend.bat   # Frontend startup script (left at repo root)
+```
 
-This project is built with:
+## Notes & follow-ups
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- I moved the Python backend code into `backend/` and updated imports so the app can be started with the existing `start_backend.bat` and `run_server.py` (these still live at the repo root). The FastAPI app is now `backend.api.main`.
+- I left `conf.py` at the repository root so existing imports that do `from conf import ...` continue to work without further changes.
+- I did not rename `Frontend/` to `frontend/` to avoid copying a large number of frontend files in this operation; the folder is intentionally left as-is. If you'd like I can do a proper case-only rename or full move next.
 
-## How can I deploy this project?
+Commit message used: "aspira with db"
 
-Simply open [Lovable](https://lovable.dev/projects/cc5c5bfb-7a76-4ec4-bcef-9570e2bfb102) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes it is!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)

@@ -1,4 +1,4 @@
-
+// frontend/src/pages/Index.tsx
 import { useState } from "react";
 import { SearchBar } from "@/components/SearchBar";
 import { CareerGrid } from "@/components/CareerGrid";
@@ -14,6 +14,7 @@ const Index = () => {
   const [careers, setCareers] = useState<CareerSuggestion[]>([]);
   const [locationData, setLocationData] = useState<LocationData[]>([]);
   const [salaryDistribution, setSalaryDistribution] = useState<SalaryDistribution[]>([]);
+  const [guidance, setGuidance] = useState<string>("");  // New state
   const [hasSearched, setHasSearched] = useState(false);
 
   const handleSearch = async (query: string) => {
@@ -23,6 +24,7 @@ const Index = () => {
       setCareers(response.suggestions);
       setLocationData(response.locationData);
       setSalaryDistribution(response.salaryDistribution);
+      setGuidance(response.guidance);  // Set guidance
       setHasSearched(true);
       toast.success("Career analysis complete!");
     } catch (error) {
@@ -63,6 +65,8 @@ const Index = () => {
             <>
               {hasSearched && (
                 <div className="mb-6">
+                  <h2 className="text-2xl font-bold mb-4">Career Guidance</h2>
+                  <p className="text-lg text-gray-700 mb-6 whitespace-pre-wrap">{guidance}</p>
                   <h2 className="text-2xl font-bold mb-6">Career Suggestions</h2>
                   <CareerGrid careers={careers} />
                 </div>
@@ -72,8 +76,7 @@ const Index = () => {
         </div>
       </main>
       
-      {hasSearched && <DataInsights locationData={locationData} salaryDistribution={salaryDistribution} />}
-      <AssistantTip />
+      {hasSearched && <AssistantTip />}
     </div>
   );
 };

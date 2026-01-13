@@ -12,10 +12,10 @@ export const NavBar = () => {
           <Link to="/" className="flex items-center space-x-2">
             <div className="bg-gradient-to-r from-teal-light to-purple-light rounded-md p-1">
               <div className="bg-background rounded-sm p-0.5">
-                <span className="text-2xl font-bold text-gradient">F</span>
+                <span className="text-2xl font-bold text-gradient">A</span>
               </div>
             </div>
-            <span className="font-semibold text-lg hidden sm:inline-block">FutureFlow Careers</span>
+            <span className="font-semibold text-lg hidden sm:inline-block">Aspira</span>
           </Link>
         </div>
         

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardFooter } from "@/components/ui/card";
@@ -15,7 +14,10 @@ export const CareerCard = ({ career }: CareerCardProps) => {
   const [expanded, setExpanded] = useState(false);
   const { title, location, salary, description, education, skills, growthPotential } = career;
 
-  const formatSalary = (amount: number) => {
+  const formatSalary = (salary: string) => {
+    // Handle string salary from backend (e.g., "Not available" or "50000")
+    const amount = parseFloat(salary);
+    if (isNaN(amount)) return salary; // Return as-is if not a number
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
@@ -35,7 +37,14 @@ export const CareerCard = ({ career }: CareerCardProps) => {
         </div>
       </CardHeader>
       <CardContent className="pb-0">
-        <p className="text-muted-foreground mb-3">{description}</p>
+        {/* Truncate description to 7 lines when not expanded */}
+        <p
+          className={`text-muted-foreground mb-3 ${
+            !expanded ? 'line-clamp-3 overflow-hidden' : 'whitespace-pre-wrap'
+          }`}
+        >
+          {description}
+        </p>
         <div className="text-3xl font-bold text-primary mb-3">{formatSalary(salary)}</div>
         <div className="flex flex-wrap gap-1 mb-4">
           {skills.slice(0, 3).map((skill, index) => (
